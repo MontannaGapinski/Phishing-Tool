@@ -1,0 +1,15 @@
+From: "Account Security" <security@paypa1-help.test>
+Reply-To: collect@mailbox-example.test
+Return-Path: <bounce@mailer-example.test>
+Subject: Urgent: Your account has been locked
+Authentication-Results: mx.google.com; spf=fail smtp.mailfrom=bounce@mailer-example.test; dkim=none; dmarc=fail 
+Content-Type: text/plain; charset="UTF-8"
+
+Dear customer,
+
+We detected suspicious activity. Your account will be suspended within 24 hours unless you verify your password immediately.
+
+Verify here: http://203.0.113.5/login
+
+Thank you,
+Security Team

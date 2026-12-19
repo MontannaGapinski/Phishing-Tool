@@ -1,0 +1,16 @@
+From: "Holly Lane Dental" <office@hollylanedental.test>
+Reply-To: appointments@schedule-help-example.test
+Return-Path: <office@hollylanedental.test>
+Subject: Dental cleaning reminder
+Authentication-Results: mx.google.com; spf=pass smtp.mailfrom=office@hollylanedental.test; dkim=none; dmarc=pass header.from=hollylanedental.test
+Content-Type: text/plain; charset="UTF-8"
+
+Hi there,
+
+You have an upcoming dental cleaning this Wednesday at 1:00PM.
+We ask that you arrive to your appointment 15 minutes early and check in at the front desk.
+Please respond to this email in order to confirm your appointment.
+
+Thank you,
+Sam
+Holly Lane Dental

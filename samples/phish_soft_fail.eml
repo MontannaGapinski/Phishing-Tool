@@ -1,0 +1,14 @@
+From: "Betty's Books" <bookclub@bettysbooks.test>
+Reply-To: bookclub@bettysbooks.test
+Return-Path: <office@bettysbooks.test>
+Subject: Book club meeting reminder
+Authentication-Results: mx.google.com; spf=softfail smtp.mailfrom=office@bettysbooks.test; dkim=none; dmarc=fail header.from=bettysbooks.test
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Book Club member,
+
+Here is a friendly reminder that our book club meeting is still scheduled for this Thursday at 6:00 PM.
+We look forward to seeing you and having a thoughtful discussion!
+
+Happy reading!
+Betty

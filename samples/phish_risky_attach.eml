@@ -1,0 +1,19 @@
+From: "Housing Apartments" <rent@h0using.test>
+Reply-To: collect@mailbox-example.test
+Return-Path: <bounce@mailer-example.test>
+Subject: Urgent: Rent payment needed
+Authentication-Results: mx.google.com; spf=pass smtp.mailfrom=bounce@mailer-example.test; dkim=fail; dmarc=fail
+Content-Type: text/plain; charset="UTF-8"
+
+Dear tenant,
+
+We have not received your monthly rent payment.
+If we do not receive a payment within the next 48 hours, further action will be taken and possible eviction will be considered.
+The invoice is attached below for your convenience. 
+
+Pay here: http://198.51.100.37/login
+
+Attached Invoice: invoice.exe
+
+Thank you,
+Housing Apartments

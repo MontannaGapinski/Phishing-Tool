@@ -1,0 +1,17 @@
+From: "Entertaining Inc IT Desk" <ITdesk@entertaininginc.test>
+Reply-To: collect@mailbox-example.test
+Return-Path: <office@entertaininginc.test>
+Subject: Account password reset
+Authentication-Results: mx.google.com; spf=fail smtp.mailfrom=office@entertaininginc.test; dkim=fail; dmarc=fail
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Samantha Worthwood,
+
+As per the security of Entertaining Inc. we will be requiring a mandatory reset of all employee's passwords.
+Please follow the link below and set a new password in order to maintain access to company websites.
+
+Reset password here: http://203.0.113.212/login
+
+Thank you,
+IT Desk
+Entertaining Inc.

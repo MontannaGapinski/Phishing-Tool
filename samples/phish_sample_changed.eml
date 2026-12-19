@@ -1,0 +1,31 @@
+From: "Astral Cafe" <teaminfo@astralcafe.test>
+Reply-To: manager@astralcafe.test
+Return-Path: <teaminfo@astralcafe.test>
+Subject: Testing new inventory app
+Authentication-Results: mx.google.com; spf=pass smtp.mailfrom=teaminfo@astralcafe.test; dkim=pass header.i=@astralcafe.test; dmarc=pass header.from=astralcafe.test
+Content-Type: text/plain; charset="UTF-8"
+
+Hi team,
+
+We're testing our new inventory app for the spring, and I'd love your help with it!
+
+This is where we keep track of deliveries, damaged or missing items, and what's left at the end of the day. 
+
+The app works by scanning photos!
+Scan a photo of an adjusted invoice if we having an item missing or damaged in the morning.
+On closing, take photos of the pastries and front fridges (get close!) The app will scan it and ask for clarification if needed.
+
+We'll fully roll it out in the Spring!
+
+Right now, we're looking for your feedback and any issues—what's confusing, what breaks, and any ideas you have.
+
+The app is here: http://astral-inventory-example.test/inventory-testing
+
+Openers and closers have the café logins in our messaging app. If you're opening or closing, please try it on your shifts.
+
+If something feels confusing, isn't working, or you have an idea, just reply to this email or tell a manager.
+
+Thank you for giving this a try.
+
+Warmly,
+Vanessa

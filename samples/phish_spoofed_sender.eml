@@ -2,7 +2,7 @@ From: "Account Security" <security@paypa1-help.test>
 Reply-To: collect@mailbox-example.test
 Return-Path: <bounce@mailer-example.test>
 Subject: Urgent: Your account has been locked
-Authentication-Results: mx.google.com; spf=fail smtp.mailfrom=bounce@mailer-example.test; dkim=none; dmarc=fail 
+Authentication-Results: mx.google.com; spf=fail smtp.mailfrom=bounce@mailer-example.test; dkim=none; dmarc=fail
 Content-Type: text/plain; charset="UTF-8"
 
 Dear customer,

@@ -1,3 +1,9 @@
+# TESTING FOR CHECK LANGUAGE
+# from loader import load_email
+# from checks import check_language
+# data = load_email("samples/phish_soft_fail.eml")
+# print(check_language(data))
+
 # TESTING FOR CHECK SENDER MISMATCH
 # from loader import load_email
 # from checks import check_sender_mismatch

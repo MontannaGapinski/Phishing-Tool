@@ -17,6 +17,7 @@ def load_email(path):
         "subject" : msg["Subject"] or "",
         "authentication_results" : msg["Authentication-Results"] or "",
         "body" : body_part.get_content() if body_part is not None else "",
-        "attachments" : attachment_names
+        "attachments" : attachment_names,
+        "filename" : path
     }
     return dictionary

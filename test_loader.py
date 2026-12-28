@@ -1,3 +1,19 @@
+# TESTING FOR CHECK LINKS
+# import os
+# from loader import load_email
+# from checks import check_links
+# for name in sorted(os.listdir("samples")):
+#    if name.endswith(".eml"):
+#        data = load_email("samples/" + name)
+#        print(name, check_links(data))
+
+# TESTING FOR IS IP
+# from checks import is_ip
+# print(is_ip("203.0.113.5"))
+# print(is_ip("fashionistatime.test"))
+# print(is_ip("192.0.2.10"))
+# print(is_ip(None))
+
 # TESTING FOR CHECK LANGUAGE
 # from loader import load_email
 # from checks import check_language
@@ -10,13 +26,19 @@
 # data = load_email("samples/phish_all_pass.eml")
 # print(check_sender_mismatch(data))
 
-# TESTING FOR GET DOMAIN
+# TESTING FOR GET DOMAIN - EDGE CASES
 # from loader import load_email
 # from checks import get_domain
 # data = load_email("samples/phish_all_pass.eml")
 # print(get_domain(data["from"]))
 # print(get_domain(data["reply_to"]))
 # print(get_domain(data["return_path"]))
+
+# TESTING FOR GET DOMAIN - RANDOM TEST
+# from checks import get_domain
+# print(get_domain('Account Security <security@paypa1-help.test>'))
+# print(get_domain('<bounce@mail.trailwind-outfitters.test>'))
+# print(get_domain(''))
 
 # TESTING FOR CHECK AUTHENTICATION
 # from loader import load_email

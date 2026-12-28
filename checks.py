@@ -1,5 +1,7 @@
 import re
+import ipaddress
 from email.utils import parseaddr
+from urllib.parse import urlparse
 
 
 URGENT_PHRASES = ["urgent", "immediate action required", "immediately", "24 hours", "48 hours", "suspended", "locked", "eviction", "final notice"]
@@ -48,7 +50,7 @@ def get_domain(value):
     if address == "":
         return ""
     domain = address.split("@")[-1].lower()
-    return ".".join(domain.split(".")[-2:])
+    return return_main_domain(domain)
 
 
 def check_sender_mismatch(email_data):
@@ -93,5 +95,52 @@ def check_language(email_data):
     if credential_found:
         points += 2
         reasons.append("Credential phrases found: " + ", ".join(credential_found))
+
+    return points, reasons
+
+
+def is_ip(host):
+    try:
+        ipaddress.ip_address(host)
+        return True
+    except ValueError:
+        return False
+
+
+def return_main_domain(host):
+    return ".".join(host.split(".")[-2:])
+
+
+def check_links(email_data):
+    points = 0
+    reasons = []
+
+    sender_domain = get_domain(email_data["from"])
+    urls = re.findall(r"https?://\S+", email_data["body"])
+
+    ip_found = False
+    outside_domains = []
+
+    for url in urls:
+        url = url.rstrip(".,);>")
+        host = urlparse(url).hostname
+
+        if host is None:
+            continue
+
+        if is_ip(host):
+            ip_found = True
+        else:
+            domain = get_domain(return_main_domain(host))
+            if domain != sender_domain and domain not in outside_domains:
+                outside_domains.append(domain)
+
+    if ip_found:
+        points += 3
+        reasons.append("IP address found in URL")
+
+    if outside_domains:
+        points += min(len(outside_domains), 2)
+        reasons.append("Outside domains found in URL: " + ", ".join(outside_domains))
 
     return points, reasons

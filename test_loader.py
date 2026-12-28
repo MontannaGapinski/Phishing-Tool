@@ -1,7 +1,28 @@
+# TESTING FOR ANSWER_KEY.PY
+# import os
+# from loader import load_email
+# from scoring import score_email
+# from answer_key import ANSWER_KEY
+
+# correct = 0
+
+# for name in sorted(os.listdir("samples")):
+#    if name.endswith(".eml"):
+#        result = score_email(load_email("samples/" + name))
+#        expected = ANSWER_KEY[name]
+#        if result["level"] == expected:
+#            print("OK      ", name, expected, result["score"])
+#            correct += 1
+#        else:
+#            print("Mismatch", name, "expected", expected, "got", result["level"], result["score"])
+            
+#print(correct, "of", len(ANSWER_KEY), "correct")
+
+
 # TESTING FOR SCORING.PY
-from loader import load_email
-from scoring import score_email
-print(score_email(load_email("samples/phish_spoofed_sender.eml")))
+# from loader import load_email
+# from scoring import score_email
+# print(score_email(load_email("samples/phish_spoofed_sender.eml")))
 
 
 # TESTING FOR CHECK ATTACHMENTS

@@ -7,6 +7,8 @@ from urllib.parse import urlparse
 URGENT_PHRASES = ["urgent", "immediate action required", "immediately", "24 hours", "48 hours", "suspended", "locked", "eviction", "final notice"]
 CREDENTIAL_PHRASES = ["password", "verify", "enter any information"]
 
+RISKY_ATTACHMENTS = [".exe", ".scr", ".js", ".bat", ".cmd", ".rbs", ".ps1", ".jar", ".msi", ".docm", ".xlsm"]
+
 
 def get_result(text, method):
     pattern = rf"\b{method}=(\w+)"
@@ -142,5 +144,29 @@ def check_links(email_data):
     if outside_domains:
         points += min(len(outside_domains), 2)
         reasons.append("Outside domains found in URL: " + ", ".join(outside_domains))
+
+    return points, reasons
+
+
+def check_attachments(email_data):
+    points = 0
+    reasons = []
+    risky_found = []
+
+    for attachment in email_data["attachments"]:
+        for risky_ext in RISKY_ATTACHMENTS:
+            if attachment.lower().endswith(risky_ext):
+                risky_found.append(attachment)
+
+    extensions = "|".join(ext.lstrip(".") for ext in RISKY_ATTACHMENTS)
+    names_in_body = re.findall(rf"[\w\-]+\.(?:{extensions})\b", email_data["body"], re.IGNORECASE)            
+
+    for name in names_in_body:
+        if name not in risky_found:
+            risky_found.append(name)
+
+    if risky_found:
+        points += 3
+        reasons.append("Risky attachments found: " + ", ".join(risky_found))
 
     return points, reasons

@@ -1,3 +1,9 @@
+# TESTING FOR CHECK ATTACHMENTS
+# from loader import load_email
+# from checks import check_attachments
+# data = load_email("samples/phish_failed_auth.eml")
+# print(check_attachments(data))
+
 # TESTING FOR CHECK LINKS
 # import os
 # from loader import load_email

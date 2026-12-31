@@ -80,3 +80,21 @@ def test_check_language_urgent_phrases_score():
     points, reasons = check_language(email)
     assert points == 2
     assert len(reasons) == 1
+
+
+# check_links tests
+def test_check_links_raw_IP_scores_3():
+    email = {"from": "Shop <office@shop.test",
+            "body": "Verify here: http://203.0.113.5/login"}
+    points, reasons = check_links(email)
+    assert points == 3
+
+def test_check_links_same_domain_link_scores_0():
+    email = {"from": "Shop <office@shop.test>",
+            "body": "Check out our sale: http://shop.test/sale"}
+    points, reasons = check_links(email)
+    assert points == 0
+    assert reasons == []
+
+
+# check_attachments tests

@@ -57,7 +57,6 @@ def test_check_sender_mismatch_different_reply_to_domain_scores():
     assert points == 2
     assert len(reasons) == 1
 
-
 def test_check_sender_mistmatch_same_domain_different_address_does_not_score():
     email = {"from": "Marketing <marketing@shop.test",
             "reply_to": "office@shop.test",
@@ -65,7 +64,6 @@ def test_check_sender_mistmatch_same_domain_different_address_does_not_score():
     points, reasons = check_sender_mismatch(email)
     assert points == 0
     assert reasons == []
-
 
 def test_check_sender_mistmatch_blank_reply_to_does_not_score():
     email = {"from": "Shop <office@shop.test>",
@@ -75,4 +73,10 @@ def test_check_sender_mistmatch_blank_reply_to_does_not_score():
     assert points == 0
 
 
-# 
+# check_language tests
+def test_check_language_urgent_phrases_score():
+    email = {"subject": "Urgent: Account locked",
+            "body": "Hello, Please see the details below."}
+    points, reasons = check_language(email)
+    assert points == 2
+    assert len(reasons) == 1

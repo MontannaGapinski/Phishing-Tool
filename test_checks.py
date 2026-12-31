@@ -49,3 +49,30 @@ def test_get_domain_trim_subdomain():
 
 
 # check_sender_mismatch tests
+def test_check_sender_mismatch_different_reply_to_domain_scores():
+    email = {"from": "Shop <office@shop.test>",
+            "reply_to": "collect@other-site.test",
+            "return_path": "<office@shop.test>"}
+    points, reasons = check_sender_mismatch(email)
+    assert points == 2
+    assert len(reasons) == 1
+
+
+def test_check_sender_mistmatch_same_domain_different_address_does_not_score():
+    email = {"from": "Marketing <marketing@shop.test",
+            "reply_to": "office@shop.test",
+            "return_path": "<marketing@shop.test>"}
+    points, reasons = check_sender_mismatch(email)
+    assert points == 0
+    assert reasons == []
+
+
+def test_check_sender_mistmatch_blank_reply_to_does_not_score():
+    email = {"from": "Shop <office@shop.test>",
+            "reply_to": "",
+            "return_path": "<office@shop.test>"}
+    points, reasons = check_sender_mismatch(email)
+    assert points == 0
+
+
+# 

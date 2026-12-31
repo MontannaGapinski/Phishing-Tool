@@ -98,3 +98,14 @@ def test_check_links_same_domain_link_scores_0():
 
 
 # check_attachments tests
+def test_check_attachments_attachment_name_scores_3():
+    email = {"attachments": ["Invoice.PDF.EXE"],
+            "body": ""}
+    points, reasons = check_attachments(email)
+    assert points == 3
+
+def test_check_attachments_body_mentions_risky_file():
+    email = {"attachments": [],
+            "body": "Please open invoice.exe now"}
+    points, reasons = check_attachments(email)
+    assert points == 3
